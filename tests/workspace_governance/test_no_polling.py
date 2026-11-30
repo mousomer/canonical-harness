@@ -116,6 +116,7 @@ ALLOW_CASES = [
     'gh pr list --search "--watch"',
     "gh pr list --state open",
     "for i in 1 2 3; do gh pr create --fill && break; sleep 5; done",
+    "for i in 1 2 3; do gh api -X POST repos/o/r/issues && break; sleep 5; done",
     "perl -pi -e 's/gh pr checks --watch//; s/sleep 30//' a.md",
     "python3 - <<'X'\nt = t.replace('use gh pr checks --watch', 'never sleep and re-run gh')\nX",
     (
@@ -289,6 +290,7 @@ def run_hook(root: Path, payload: dict, *args: str, env: dict | None = None):
     (root / "tmp").mkdir(exist_ok=True)
     return subprocess.run(
         [str(root / hook_adapters.GUARD), *args],
+        cwd=root,
         input=json.dumps(payload) if isinstance(payload, dict) else payload,
         capture_output=True,
         text=True,
@@ -364,7 +366,12 @@ def test_repeated_observation_needs_a_new_prompt_claude(consumer):
         consumer, claude_payload("gh pr checks 176", session="s2"), "claude"
     )
     assert other.returncode == 0
-    prompt = {"session_id": "s1", "hook_event_name": "UserPromptSubmit", "prompt": "x"}
+    prompt = {
+        "session_id": "s1",
+        "hook_event_name": "UserPromptSubmit",
+        "prompt_id": "new",
+        "prompt": "x",
+    }
     assert run_hook(consumer, prompt, "claude", "prompt").returncode == 0
     resumed = run_hook(consumer, claude_payload("gh pr checks 176"), "claude")
     assert resumed.returncode == 0

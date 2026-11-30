@@ -205,3 +205,10 @@ verification separately. Stop rollout on failed acceptance and preserve evidence
 - Owner-approved 1.8.2 activation: candidate kit gate passed (969 tests, lint and
   formatting); Tet4D adoption uses guarded receipts and retains separate product,
   live-adapter and fleet acceptance duties. Other consumers are not migrated.
+
+## Supervised completion 1.8.4 (2026-11-18)
+
+- Owner-approved canonical activation selects the independently reviewed 1.8.4
+  archive. The review measured downstream effects in Claude Code and Codex
+  fixtures. The retained 1.8.2 export and guarded activation receipt support
+  rollback. Consumer adoption and product acceptance remain separate.
