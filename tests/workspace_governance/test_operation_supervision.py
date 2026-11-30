@@ -876,9 +876,9 @@ def test_interrupted_waits_cannot_speed_up_the_cadence(consumer, state):
         budget["min_interval_seconds"],
         budget["min_interval_seconds"] * budget["backoff_factor"],
     ]
-    with pytest.raises(Refused) as refusal:
-        supervisor.wait(record["id"])
-    assert "wait_budget_exhausted" in refusal.value.reason
+    result = supervisor.wait(record["id"])
+    assert (result.status, result.reason) == (BUDGET_EXHAUSTED, "wait_budget_exhausted")
+    assert supervisor.registry.load(record["id"])["status"] == BUDGET_EXHAUSTED
     assert len(job.calls) == budget["max_waits"]
 
 
@@ -912,7 +912,11 @@ def test_supervisor_status_is_reported_once_per_user_instruction(consumer, state
     assert gov(consumer, state, "list").returncode == ops.REFUSED_EXIT
     assert gov(consumer, state, "result", op_id).returncode == ops.REFUSED_EXIT
     assert job.calls == []
-    prompt = {"session_id": "s1", "hook_event_name": "UserPromptSubmit"}
+    prompt = {
+        "session_id": "s1",
+        "hook_event_name": "UserPromptSubmit",
+        "prompt_id": "next",
+    }
     assert hook(consumer, state, prompt, "claude", "prompt").returncode == 0
     assert hook(consumer, state, claude_payload("./gov op list")).returncode == 0
 

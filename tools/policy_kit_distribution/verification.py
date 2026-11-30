@@ -11,7 +11,13 @@ import sys
 import tempfile
 from pathlib import Path
 
-from .contract import active_configuration, anchor_components, canonical, digest
+from .contract import (
+    active_configuration,
+    anchor_components,
+    canonical,
+    digest,
+    validate_release,
+)
 
 
 def dependency_check(contract: dict) -> None:
@@ -261,12 +267,16 @@ def selected_components(
         }
         return runtime, control, tests, identity
     _, _, path, release = active_configuration(kit)
+    return _release_components(path, release, "active-immutable")
+
+
+def _release_components(path: Path, release: dict, selection: str):
     return (
         path.parent / "payload/tools/workspace_governance",
         path.parent / "distribution/tools/policy_kit_distribution",
         path.parent / "verification/tests",
         {
-            "selection": "active-immutable",
+            "selection": selection,
             "release_identity": digest(canonical(release)),
             "runtime_identity": release["provenance"]["payload_identity"],
             "verification_identity": release["verification"]["identity_sha256"],
@@ -276,7 +286,23 @@ def selected_components(
 
 
 def run_gate(kit: Path, candidate: Path | None = None) -> dict:
-    runtime, control, tests, identity = selected_components(kit, candidate)
+    return _run_selected(lambda: selected_components(kit, candidate))
+
+
+def run_release_gate(manifest: Path, expected_sha256: str) -> dict:
+    """Run the same phases from an explicitly selected, unactivated release."""
+
+    def select():
+        if digest(manifest.read_bytes()) != expected_sha256:
+            raise ValueError("selected release manifest bytes differ")
+        release = validate_release(manifest, expected_sha256)
+        return _release_components(manifest, release, "explicit-immutable")
+
+    return _run_selected(select)
+
+
+def _run_selected(select) -> dict:
+    runtime, control, tests, identity = select()
     anchor_components(runtime, control)
     from tools.workspace_governance.fleet_execution import safe_environment
 
@@ -291,7 +317,7 @@ def run_gate(kit: Path, candidate: Path | None = None) -> dict:
         PYTEST_DISABLE_PLUGIN_AUTOLOAD="1",
     )
     phases = _run_phases(runtime, control, tests, environment)
-    _, _, _, observed_identity = selected_components(kit, candidate)
+    _, _, _, observed_identity = select()
     if observed_identity != identity:
         raise ValueError("selected components changed during verification")
     tests_result = phases[-1]

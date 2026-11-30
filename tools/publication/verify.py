@@ -101,6 +101,7 @@ SYNTHETIC_SOURCE_PATHS = {
             "1.8.0",
             "1.8.1",
             "1.8.2",
+            "1.8.4",
         )
     },
 }
@@ -122,7 +123,7 @@ class Limits:
     blob_bytes: int = 2 * 1024 * 1024
     total_bytes: int = 64 * 1024 * 1024
     git_output_bytes: int = 8 * 1024 * 1024
-    entries: int = 30000
+    entries: int = 40000
     commits: int = 256
     objects: int = 10000
     findings: int = 50
