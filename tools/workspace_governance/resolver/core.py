@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from tools.workspace_governance import numeric_ownership
 from tools.workspace_governance.execution_policy import load_policy
 from tools.workspace_governance.resolver.roles import (
     WORKSPACE_MANIFEST,
@@ -183,7 +184,9 @@ class GovernanceResolver:
         except ValueError:
             return str(path)
 
-    def check(self, *, generated: bool = False) -> list[Diagnostic]:
+    def check(
+        self, *, generated: bool = False, numeric_review=None, numeric_base=None
+    ) -> list[Diagnostic]:
         try:
             documents = self.local_documents()
         except (OSError, ValueError, TypeError, KeyError) as exc:
@@ -232,7 +235,9 @@ class GovernanceResolver:
                 key: tier for payload, tier, _ in documents for key in payload
             },
             generated=generated,
-        ) + validate_pack(self.root, workspace)
+        ) + validate_pack(self.root, workspace) or numeric_ownership.check(
+            self.root, review=numeric_review, base=numeric_base
+        )
 
     def _verification_fact(
         self, spec: dict[str, Any], authority_map: dict[str, Any], fact: str
@@ -355,6 +360,9 @@ class GovernanceResolver:
             return {"value": value, "owner": owner, "source": source}
 
         entries = {
+            "numeric_ownership": entry(
+                numeric_ownership.policy(self.root), "project", numeric_ownership.POLICY
+            ),
             "workspace.id": entry(
                 workspace["workspace_id"], "workspace", workspace_source
             ),

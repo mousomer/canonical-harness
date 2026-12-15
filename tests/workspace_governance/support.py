@@ -138,7 +138,7 @@ def build_checkout(
     (root / "docs/api/index.md").write_text("Synthetic API contract.\n")
     (root / "docs/plan.md").write_text("A synthetic plan.\n")
     (root / "CURRENT_STATE.md").write_text("Synthetic checkpoint.\n")
-    (root / "scripts/check.py").write_text("raise SystemExit(0)\n")
+    (root / "scripts/check.py").write_text("raise SystemExit()\n")
     (root / "docs/generated.md").write_text("current\n")
     interpreter = root / ".governance/python"
     interpreter.symlink_to(sys.executable)

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "name": "workspace-governance",
-  "version": "1.0.4",
-  "revision": "v1.0-supervised-completion-4",
+  "version": "1.1.0",
+  "revision": "v1.1-numeric-ownership-1",
   "version_file": "VERSION",
   "lock_algorithm": "sha256-path-and-content-v1",
   "pack_hash_excludes": [
@@ -166,6 +166,26 @@
     },
     {
       "path": "validators/core.py",
+      "role": "executable_machinery"
+    },
+    {
+      "path": "numeric_policy.py",
+      "role": "executable_machinery"
+    },
+    {
+      "path": "policies/numeric_review.json",
+      "role": "governance_treatment"
+    },
+    {
+      "path": "numeric_review.py",
+      "role": "executable_machinery"
+    },
+    {
+      "path": "numeric_syntax.py",
+      "role": "executable_machinery"
+    },
+    {
+      "path": "numeric_ownership.py",
       "role": "executable_machinery"
     },
     {

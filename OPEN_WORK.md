@@ -212,3 +212,37 @@ verification separately. Stop rollout on failed acceptance and preserve evidence
   archive. The review measured downstream effects in Claude Code and Codex
   fixtures. The retained 1.8.2 export and guarded activation receipt support
   rollback. Consumer adoption and product acceptance remain separate.
+
+## Numeric ownership candidate
+
+Validate Python, GDScript and C++ ownership in the shared check. Track
+consumer declarations, mutation evidence, protected inventory review,
+CI routing, release pinning and fleet acceptance separately before activation.
+See docs/architecture/numeric_ownership.md.
+
+P0 covers config-backed accessors, source discovery and conservative syntax
+classification. Remaining work includes C++ macro coverage, shader support,
+reviewed legacy inventory and consumer acceptance before distribution.
+
+P1 adds C++ preprocessing, shader syntax coverage, review inventories and
+comparison to a trusted base. Keep consumer review, CI wiring, verifier
+reconciliation and release activation separate from candidate validation.
+
+P1 classification follow-up covers per-literal range, guard, shader and
+fixture review hints. Validate against the reviewed consumer inventory and
+retain all unowned findings. Consumer ownership decisions remain open.
+
+P0.1 and P0.2 extend local arithmetic hints and cross-file ownership review.
+Replay the reviewed inventory, targeting at least 80% of known locals with
+all actionable sites retained. Keep enforcement and release activation unchanged.
+
+P1 extracts numeric review policy into versioned pack configuration. Verify
+default parity, isolated consumer extensions, invalid policy diagnostics
+and regression targets. Release and consumer adoption remain separate.
+
+## Numeric ownership 1.9.0 candidate
+
+The export includes the classification policy and its verification component.
+Keep 1.8.4 selected pending independent release review and consumer readiness.
+Reconcile changed verifier bodies with their owners, review baseline entries
+and wire trusted-base checks into every applicable CI lane before adoption.

@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "vocabulary": {
+    "tuning_names": [
+      "limit",
+      "opacity",
+      "pitch",
+      "zoom",
+      "radius",
+      "timeout",
+      "duration",
+      "budget",
+      "threshold",
+      "width",
+      "height",
+      "scale",
+      "speed"
+    ],
+    "fixture_directories": [
+      "tests",
+      "test"
+    ],
+    "minimum_calls": [
+      "min",
+      "minf",
+      "mini"
+    ],
+    "maximum_calls": [
+      "max",
+      "maxf",
+      "maxi"
+    ],
+    "clamp_calls": [
+      "clamp",
+      "clampf",
+      "clampi"
+    ],
+    "contract_calls": [
+      "hint_range"
+    ],
+    "getters": [
+      "get",
+      "get_setting",
+      "number",
+      "integer",
+      "angle"
+    ],
+    "units": [
+      "ms",
+      "seconds",
+      "sec",
+      "s",
+      "px",
+      "deg",
+      "degrees",
+      "rad",
+      "bytes",
+      "hz",
+      "percent"
+    ],
+    "ignored_words": [
+      "min",
+      "minimum",
+      "max",
+      "maximum",
+      "default",
+      "current",
+      "next",
+      "abs",
+      "safe"
+    ],
+    "lower_words": [
+      "min",
+      "minimum"
+    ],
+    "upper_words": [
+      "max",
+      "maximum"
+    ],
+    "excluded_suffixes": [
+      "value",
+      "data",
+      "result"
+    ],
+    "normalization_names": [
+      "duration"
+    ]
+  },
+  "patterns": {
+    "geometry": "width|height|dim|size|rect|center|extent|radius|position",
+    "offset": "count|\\blen\\b|size|index|width|height|frame|row|col|dim|axis|step|total|items|children|layer|line|level|gap|rect",
+    "protected_state": "default|limit|speed|threshold|timeout|budget|opacity|duration|(?:^|_)(?:min|max)(?:_|$)",
+    "neutral_state": "scale|factor|multiplier|zoom"
+  },
+  "conversions": {
+    "100": "percent|transparency|opacity",
+    "180": "degrees|radian|\\bpi\\b",
+    "255": "color|channel|alpha|tint|rgb",
+    "1000": "_ms\\b|millis|seconds|time\\b"
+  },
+  "saturation": {
+    "100": [
+      "percent|transparency",
+      "percent-saturation"
+    ],
+    "255": [
+      "color|alpha|channel|rgb|tint",
+      "channel-saturation"
+    ]
+  },
+  "aliases": {
+    "width": [
+      "width",
+      "window_width",
+      "windowed_width"
+    ],
+    "height": [
+      "height",
+      "window_height",
+      "windowed_height"
+    ],
+    "pitch": [
+      "pitch",
+      "mouse_pitch",
+      "camera_pitch"
+    ],
+    "zoom": [
+      "zoom",
+      "zoom_scale",
+      "camera_zoom"
+    ]
+  },
+  "bound_only": [
+    "width",
+    "height"
+  ],
+  "sentinels": [
+    "-1",
+    "-1.0"
+  ],
+  "confidence": {
+    "scores": {
+      "boundary": 1,
+      "assertion": 1,
+      "declaration-or-assignment": 1,
+      "return": 1,
+      "test-expression": 0.5,
+      "shader-expression": 0.5,
+      "expression": 0
+    },
+    "high": 1,
+    "medium": 0.5
+  },
+  "minimum_files": 2,
+  "regression": {
+    "local_recall": 0.8,
+    "actionable_recall": 1
+  }
+}

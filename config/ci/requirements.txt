@@ -13,3 +13,8 @@ pytest==9.0.3
 referencing==0.37.0
 rpds-py==2026.6.3
 ruff==0.16.0
+tree-sitter==0.27.0
+tree-sitter-cpp==0.23.4
+tree-sitter-gdscript==6.1.0
+tree-sitter-python==0.25.0
+tree-sitter-glsl==0.2.0

@@ -190,3 +190,9 @@ A declared retired temporary external store can carry a release-bound observed-a
 ## Completion-policy successor
 
 Distribution 1.5.0 / runtime 0.8.0 supplies the mandatory shared completion policy for tests, scripts and remote CI. See [the execution design](docs/architecture/execution_completion.md). The active immutable release is pinned separately from source. Consumer coverage is established by guarded adoption and verification receipts; source edits alone do not establish it.
+
+## Numeric ownership release candidate
+
+[1.9.0](docs/review/harness-1.9.0.md) packages the
+[numeric ownership check](docs/architecture/numeric_ownership.md) and its
+parser dependencies. The active pin remains independent of this export.
