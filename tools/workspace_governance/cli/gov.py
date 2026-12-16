@@ -217,7 +217,17 @@ def main(argv: list[str] | None = None) -> int:
     )
     sub = parser.add_subparsers(dest="command", required=True)
     check_parser = sub.add_parser("check")
+    output = check_parser.add_mutually_exclusive_group()
+    output.add_argument(
+        "--numeric-inventory",
+        action="store_true",
+        help="emit grouped JSON numeric review inventory without accepting findings",
+    )
     check_parser.add_argument(
+        "--numeric-base",
+        help="reject new baseline entries against a trusted full commit ID",
+    )
+    output.add_argument(
         "--summary",
         action="store_true",
         help="emit bounded rule IDs and repair classes without raw checker output",
@@ -308,7 +318,21 @@ def _telemetry_command(resolver, root, args):
 
 
 def _check_command(resolver, args, observed):
-    issues = resolver.check(generated=args.generated)
+    from tools.workspace_governance.numeric_review import Inventory
+
+    review = Inventory() if getattr(args, "numeric_inventory", False) else None
+    options = {}
+    if review is not None:
+        options["numeric_review"] = review
+    if getattr(args, "numeric_base", None) is not None:
+        options["numeric_base"] = args.numeric_base
+    issues = resolver.check(generated=args.generated, **options)
+    if review is not None:
+        observed["diagnostics"] = [
+            item.to_dict() for item in issues if item.code != "NUMERIC_OWNERSHIP"
+        ]
+        _emit(review.report(issues), as_json=True)
+        return 1 if issues else 0
     observed["diagnostics"] = [item.to_dict() for item in issues]
     if getattr(args, "summary", False):
         allowed = [

@@ -53,6 +53,9 @@ ALIASES = {
 GENERIC_ACTION = "Review and rerun the declared owning checker; repair its reported rule using the consumer's authority."
 
 GOVERNANCE_RULES = {
+    "NUMERIC_OWNERSHIP": "Use the declared numeric owner or review a scoped classification.",
+    "NUMERIC_BASELINE": "Retire repaired numeric findings from the reviewed inventory.",
+    "NUMERIC_COVERAGE": "Restore numeric parser coverage and project ownership bindings.",
     "BROKEN_REFERENCE": "Restore the missing or invalid declared source, pointer, skill adapter or renderer target.",
     "CONFLICTING_VALUE": "Reconcile the conflicting declaration or generated output with its owning authority; preserve protected inputs.",
     "PACK_DRIFT": "Restore the reviewed pack bytes and lock, or publish and adopt a reviewed successor release.",
